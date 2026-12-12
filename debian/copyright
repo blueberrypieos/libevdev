@@ -1,0 +1,139 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libevdev
+Upstream-Contact: https://gitlab.freedesktop.org/libevdev/libevdev/-/issues
+Source: https://gitlab.freedesktop.org/libevdev/libevdev
+ tag libevdev-1.14.0 (commit d9af2e4580297e9c14715fef06621dd39d9d8a3a)
+Files-Excluded: *
+Files-Included:
+ COPYING
+ doc/libevdev.man.in
+ libevdev/libevdev-int.h
+ libevdev/libevdev-names.c
+ libevdev/libevdev-uinput-int.h
+ libevdev/libevdev-uinput.c
+ libevdev/libevdev-uinput.h
+ libevdev/libevdev-util.h
+ libevdev/libevdev.c
+ libevdev/libevdev.h
+ libevdev/libevdev.sym
+ libevdev/make-event-names.py
+ meson.build
+ meson_options.txt
+ tools/libevdev-events.c
+ tools/libevdev-list-codes.c
+ tools/libevdev-tweak-device.1
+ tools/libevdev-tweak-device.c
+ tools/mouse-dpi-tool.1
+ tools/mouse-dpi-tool.c
+ tools/touchpad-edge-detector.1
+ tools/touchpad-edge-detector.c
+
+Files: *
+Copyright: 2013 Red Hat, Inc.
+ 2013 David Herrmann <dh.herrmann@gmail.com>
+License: MIT
+
+Files: libevdev/libevdev-int.h
+ libevdev/libevdev-uinput-int.h
+ libevdev/libevdev-uinput.c
+ libevdev/libevdev-uinput.h
+ libevdev/libevdev-util.h
+ libevdev/libevdev.c
+ libevdev/libevdev.h
+ tools/libevdev-events.c
+Copyright: 2013 Red Hat, Inc.
+License: MIT
+
+Files: libevdev/libevdev-names.c
+ libevdev/libevdev.sym
+Copyright: 2013 David Herrmann <dh.herrmann@gmail.com>
+License: MIT
+
+Files: tools/libevdev-list-codes.c
+Copyright: 2021 Red Hat, Inc.
+License: MIT
+
+Files: tools/libevdev-tweak-device.c
+ tools/mouse-dpi-tool.c
+ tools/touchpad-edge-detector.c
+Copyright: 2014 Red Hat, Inc.
+License: MIT
+
+Files: debian/*
+Copyright: 2026 The Blueberry Pie OS Authors
+License: BSD-2-Clause
+
+Files: debian/patches/0001-darwin-evdev.patch
+Copyright: 2013 Red Hat, Inc.
+ 2013 David Herrmann <dh.herrmann@gmail.com>
+ 2026 The Blueberry Pie OS Authors
+License: MIT
+
+Files: debian/patches/0002-uinput-cleanup.patch
+Copyright: 2013 Red Hat, Inc.
+ 2026 The Blueberry Pie OS Authors
+License: MIT
+
+Files: debian/build/obj/config.h
+ debian/build/obj/libevdev.3
+ debian/build/obj/meson-private/libevdev.pc
+Copyright: 2013 Red Hat, Inc.
+ 2013 David Herrmann <dh.herrmann@gmail.com>
+License: MIT
+
+Files: debian/build/obj/event-names.h
+Copyright: 2013 Red Hat, Inc.
+ 2013 David Herrmann <dh.herrmann@gmail.com>
+ 2016 Oleksandr Tymoshenko <gonzo@FreeBSD.org>
+ 2015-2016 Vladimir Kondratyev <wulf@FreeBSD.org>
+ 2026 The Blueberry Pie OS Authors
+License: MIT and BSD-2-Clause
+
+Files: debian/build/obj/libevdev.exports
+Copyright: 2013 David Herrmann <dh.herrmann@gmail.com>
+ 2026 The Blueberry Pie OS Authors
+License: MIT
+
+License: BSD-2-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+ .
+ 1. Redistributions of source code must retain the above copyright
+ notice, this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright
+ notice, this list of conditions and the following disclaimer in the
+ documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+ IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+ TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+ TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to
+ deal in the Software without restriction, including without limitation the
+ rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+ sell copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice (including the next
+ paragraph) shall be included in all copies or substantial portions of the
+ Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+ IN THE SOFTWARE.

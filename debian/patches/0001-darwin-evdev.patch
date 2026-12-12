@@ -1,0 +1,91 @@
+Description: Build with the kernel's evdev headers
+ The PIE kernel provides the FreeBSD evdev interface, and its headers
+ are installed with the kernel's development package. The build now
+ takes input.h and input-event-codes.h from there, both for the code and
+ for the event name tables. It has no librt, and no sysfs to find a
+ uinput device's path, as on FreeBSD. The linker has no version
+ scripts, so the exported symbols come from libevdev.sym as a list.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-10
+---
+--- a/libevdev/libevdev-uinput.c
++++ b/libevdev/libevdev-uinput.c
+@@ -2,6 +2,7 @@
+ /*
+  * Copyright © 2013 Red Hat, Inc.
+  */
++/* Modified 2026-12-10: no sysfs on PIE, as on FreeBSD (MIT licence). */
+ 
+ #include "config.h"
+ #include <dirent.h>
+@@ -163,7 +164,7 @@
+ 	return uinput_dev->fd;
+ }
+ 
+-#ifdef __FreeBSD__
++#if defined(__FreeBSD__) || defined(__APPLE__)
+ /*
+  * FreeBSD does not have anything similar to sysfs.
+  * Set libevdev_uinput->syspath to NULL unconditionally.
+--- a/meson.build
++++ b/meson.build
+@@ -1,3 +1,4 @@
++# Modified 2026-12-10: take the evdev headers from the system on PIE (MIT licence).
+ project('libevdev', 'c',
+ 	version: '1.14.0', # change autotools version too
+ 	license: 'MIT/Expat',
+@@ -11,7 +12,11 @@
+ dir_src_test    = dir_root / 'test'
+ 
+ # Include directories
+-includes_include = include_directories('include')
++if host_machine.system() == 'darwin'
++	includes_include = []
++else
++	includes_include = include_directories('include')
++endif
+ 
+ # DO NOT MODIFY THIS
+ # Use symbol versioning instead.
+@@ -38,10 +43,15 @@
+ # Dependencies
+ pkgconfig = import('pkgconfig')
+ dep_lm = cc.find_library('m')
+-dep_rt = cc.find_library('rt')
++dep_rt = cc.find_library('rt', required: host_machine.system() != 'darwin')
+ 
+ input_h = dir_root / 'include' / 'linux' / host_machine.system() / 'input.h'
+ input_event_codes_h = dir_root / 'include' / 'linux' / host_machine.system() / 'input-event-codes.h'
++if host_machine.system() == 'darwin'
++	evdev_h_dir = meson.get_external_property('sys_root') / 'usr' / 'include' / 'dev' / 'evdev'
++	input_h = evdev_h_dir / 'input.h'
++	input_event_codes_h = evdev_h_dir / 'input-event-codes.h'
++endif
+ 
+ # event-names.h
+ make_event_names = find_program('libevdev/make-event-names.py')
+@@ -64,12 +74,21 @@
+ 	'libevdev/libevdev-uinput-int.h',
+ 	'libevdev/libevdev.c',
+ 	'libevdev/libevdev-names.c',
+-	'include/linux/input.h',
+-	'include/linux/uinput.h',
+ )
++if host_machine.system() != 'darwin'
++	src_libevdev += files('include/linux/input.h', 'include/linux/uinput.h')
++endif
+ 
+ mapfile = dir_src / 'libevdev.sym'
+ version_flag = '-Wl,--version-script,@0@'.format(mapfile)
++if host_machine.system() == 'darwin'
++	mapfile = custom_target('libevdev.exports',
++		input: mapfile,
++		output: 'libevdev.exports',
++		command: ['awk', '/^[[:space:]]*libevdev_[a-zA-Z0-9_]*;$/ { gsub("[;[:space:]]", ""); print "_" $0 }', '@INPUT@'],
++		capture: true)
++	version_flag = '-Wl,-exported_symbols_list,@0@'.format(mapfile.full_path())
++endif
+ lib_libevdev = library('evdev',
+ 	src_libevdev,
+ 	include_directories: [includes_include],

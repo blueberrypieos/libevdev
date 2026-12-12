@@ -1,0 +1,5 @@
+debian/build/obj/config.h
+debian/build/obj/event-names.h
+debian/build/obj/libevdev.3
+debian/build/obj/libevdev.exports
+debian/build/obj/meson-private/libevdev.pc

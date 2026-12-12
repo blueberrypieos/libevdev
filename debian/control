@@ -1,0 +1,27 @@
+Source: libevdev
+Section: community/libs
+Priority: optional
+Maintainer: Maxwell <maxwell@blueberrypieos.com>
+Build-Depends: pietoolchain-host (>= 0.3.3), pietoolchain-sdk (>= 0.3.1),
+ meson, ninja-build:native, python3:native,
+ blueberry-pie-os-kernel-dev (>= 12377.121.6+pie16)
+Standards-Version: 4.7.4
+Homepage: https://www.freedesktop.org/wiki/Software/libevdev/
+Vcs-Git: https://github.com/blueberrypieos/libevdev.git -b blueberry-pie-os/latest
+Vcs-Browser: https://github.com/blueberrypieos/libevdev
+Rules-Requires-Root: no
+
+Package: libevdev
+Architecture: darwin-arm64
+Depends: libsystem (>= 1356-3)
+Description: evdev device wrapper library
+ A wrapper for the kernel's evdev devices, with mouse-dpi-tool,
+ libevdev-tweak-device and touchpad-edge-detector.
+
+Package: libevdev-dev
+Section: community/libdevel
+Architecture: darwin-arm64
+Depends: libevdev (= ${binary:Version}),
+ blueberry-pie-os-kernel-dev (>= 12377.121.6+pie16)
+Description: evdev device wrapper library: development files
+ Headers and pkg-config metadata for libevdev.

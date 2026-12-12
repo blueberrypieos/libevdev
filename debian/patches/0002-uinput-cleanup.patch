@@ -1,0 +1,47 @@
+Description: Close a uinput descriptor once and check the device node
+ When UI_GET_SYSNAME fails on PIE, a uinput device opened by libevdev
+ had its descriptor closed twice: once when the device was destroyed
+ and once more in the error path. Another thread's open could get the
+ same descriptor between the two. The error path now leaves the
+ descriptor to the device once the device owns it. A failed allocation
+ of the device node path was reported as success with no node. It now
+ fails with ENOMEM.
+Author: The Blueberry Pie OS Authors
+Forwarded: no
+Last-Update: 2026-12-12
+---
+--- a/libevdev/libevdev-uinput.c
++++ b/libevdev/libevdev-uinput.c
+@@ -3,6 +3,7 @@
+  * Copyright © 2013 Red Hat, Inc.
+  */
+ /* Modified 2026-12-10: no sysfs on PIE, as on FreeBSD (MIT licence). */
++/* Modified 2026-12-12: close a managed descriptor once, and check the device node allocation (MIT licence). */
+ 
+ #include "config.h"
+ #include <dirent.h>
+@@ -186,6 +187,8 @@
+ 
+ 	uinput_dev->syspath = NULL;
+ 	uinput_dev->devnode = strdup(buf);
++	if (!uinput_dev->devnode)
++		return -ENOMEM;
+ 
+ 	return 0;
+ #undef DEV_INPUT_DIR
+@@ -415,8 +418,14 @@
+ 
+ 	new_device->ctime[1] = time(NULL);
+ 	new_device->fd = fd;
++	close_fd_on_error = 0;
+ 
+-	if (fetch_syspath_and_devnode(new_device) == -1) {
++	rc = fetch_syspath_and_devnode(new_device);
++	if (rc == -ENOMEM) {
++		errno = ENOMEM;
++		goto error;
++	}
++	if (rc == -1) {
+ 		log_error(NULL, "unable to fetch syspath or device node.\n");
+ 		errno = ENODEV;
+ 		goto error;
